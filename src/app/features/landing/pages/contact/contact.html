@@ -6,7 +6,12 @@
     nuestro equipo. Nos encuentras en Nataniel Cox 31, Of. 58, cerca de Metro Moneda y Universidad
     de Chile.
   </p>
-  <a class="button button--primary" routerLink="/servicios"
-    >Ver nuestros servicios <span aria-hidden="true">↗</span></a
-  >
+  <div class="contact__actions">
+    <button class="button button--primary" type="button" (click)="openInquiryModal()">
+      Consultar o agendar <span aria-hidden="true">↗</span>
+    </button>
+    <a class="text-link" routerLink="/servicios"
+      >Ver nuestros servicios <span aria-hidden="true">↗</span></a
+    >
+  </div>
 </section>
