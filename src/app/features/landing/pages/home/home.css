@@ -64,7 +64,11 @@ app-contact {
 }
 
 .hero h1 {
-  font-size: clamp(3.4rem, 5.8vw, 5.8rem);
+  font-size: clamp(2.8rem, 4.7vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  text-wrap: balance;
 }
 
 .hero h1 em,
@@ -811,8 +815,8 @@ app-contact {
   }
 
   .hero h1 {
-    font-size: clamp(3rem, 5vw, 4.7rem);
-    line-height: 0.94;
+    font-size: clamp(2.8rem, 4.3vw, 4rem);
+    line-height: 1.02;
   }
 
   .hero__intro {
@@ -859,8 +863,10 @@ app-contact {
   }
 
   .hero h1 {
-    font-size: clamp(2rem, 7.8vw, 3rem);
-    line-height: 0.97;
+    font-size: clamp(2rem, 7.2vw, 2.7rem);
+    letter-spacing: -0.025em;
+    line-height: 1.04;
+    text-wrap: balance;
   }
 
   .hero__intro {
