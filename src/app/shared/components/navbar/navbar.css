@@ -1,0 +1,44 @@
+.navbar-instagram {
+  display: inline-grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  color: #6d6b58;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.navbar-instagram svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+
+.navbar-instagram__dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+.navbar-instagram:hover,
+.navbar-instagram:focus-visible {
+  transform: translateY(-1px);
+  background: linear-gradient(
+    45deg,
+    #feda75 0%,
+    #fa7e1e 25%,
+    #d62976 50%,
+    #962fbf 75%,
+    #4f5bd5 100%
+  );
+  color: #fff;
+}
+
+.navbar-instagram:focus-visible {
+  outline: 2px solid #8a8953;
+  outline-offset: 3px;
+}

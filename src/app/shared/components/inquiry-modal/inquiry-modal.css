@@ -120,6 +120,14 @@
   background: #336b63;
 }
 
+.inquiry-modal__submit--verified {
+  background: #25d366;
+}
+
+.inquiry-modal__submit--verified:hover {
+  background: #1da851;
+}
+
 .inquiry-modal__note {
   margin: 1rem 0 0;
   font-size: 0.67rem;

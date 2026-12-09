@@ -3,6 +3,7 @@ import { InquiryModalService } from '../inquiry-modal/inquiry-modal.service';
 
 @Component({
   selector: 'app-navbar',
+  styleUrl: './navbar.css',
   templateUrl: './navbar.html',
 })
 export class Navbar {

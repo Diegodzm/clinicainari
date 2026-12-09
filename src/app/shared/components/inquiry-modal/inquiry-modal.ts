@@ -1,15 +1,32 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
+
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  OnDestroy,
+  ViewChild,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { environment } from '../../../../environments/environment';
+import { TurnstileWidget } from '../turnstile-widget/turnstile-widget';
 import { InquiryModalService } from './inquiry-modal.service';
 
 const requestTypes = ['Agendamiento', 'Consulta', 'Otro'];
 
 @Component({
   selector: 'app-inquiry-modal',
+  imports: [TurnstileWidget],
   styleUrl: './inquiry-modal.css',
   templateUrl: './inquiry-modal.html',
 })
 export class InquiryModal implements AfterViewInit, OnDestroy {
   @ViewChild('dialog', { static: true }) private dialog!: ElementRef<HTMLDialogElement>;
+  private turnstileWidget = viewChild<TurnstileWidget>('turnstileRef');
+
+  protected readonly siteKey = environment.turnstileSiteKey;
+  protected readonly turnstileToken = signal<string | null>(null);
+  protected readonly turnstileError = signal(false);
 
   constructor(private readonly inquiryModal: InquiryModalService) {}
 
@@ -19,6 +36,20 @@ export class InquiryModal implements AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.inquiryModal.unregister(this.dialog.nativeElement);
+  }
+
+  protected onTurnstileVerified(token: string): void {
+    this.turnstileToken.set(token);
+    this.turnstileError.set(false);
+  }
+
+  protected onTurnstileExpired(): void {
+    this.turnstileToken.set(null);
+  }
+
+  protected onTurnstileError(): void {
+    this.turnstileToken.set(null);
+    this.turnstileError.set(true);
   }
 
   protected submitInquiry(
@@ -52,7 +83,14 @@ export class InquiryModal implements AfterViewInit, OnDestroy {
       return;
     }
 
-    window.location.assign(buildWhatsAppUrl(trimmedName, requestType));
+    if (!this.turnstileToken()) {
+      this.turnstileError.set(true);
+      return;
+    }
+
+    const whatsappUrl = buildWhatsAppUrl(trimmedName, requestType);
+    this.resetForm(form);
+    window.location.assign(whatsappUrl);
   }
 
   protected clearTypeError(select: HTMLSelectElement): void {
@@ -71,6 +109,10 @@ export class InquiryModal implements AfterViewInit, OnDestroy {
 
   protected resetForm(form: HTMLFormElement): void {
     form.reset();
+    this.turnstileToken.set(null);
+    this.turnstileError.set(false);
+    this.turnstileWidget()?.reset();
+
     const nameField = form.elements.namedItem('name');
     const typeField = form.elements.namedItem('requestType');
     if (nameField instanceof HTMLInputElement) {
@@ -83,6 +125,6 @@ export class InquiryModal implements AfterViewInit, OnDestroy {
 }
 
 export function buildWhatsAppUrl(name: string, requestType: string): string {
-  const message = `Hola, mi nombre es ${name}. Vi la Clínica Inari desde su página web y me interesa realizar esta solicitud: ${requestType}.`;
-  return `https://wa.me/56948890439?text=${encodeURIComponent(message)}`;
+  const message = `Hola, mi nombre es ${name}. Vi su página web y me interesa realizar esta solicitud: ${requestType}.`;
+  return `https://wa.me/${environment.whatsappPhone}?text=${encodeURIComponent(message)}`;
 }

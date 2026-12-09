@@ -5,14 +5,14 @@ import { InquiryModalService } from '../../../../shared/components/inquiry-modal
   selector: 'app-home',
   templateUrl: './home.html',
 })
-export class Home {
+  export class Home {
   private readonly inquiryModal = inject(InquiryModalService);
 
   protected readonly services = [
     {
-      title: 'Odontología general',
+      title: 'Odontología general y prevención',
       desc: 'Prevención, evaluación y cuidados cotidianos para proteger tu salud oral.',
-      icon: '✳',
+      icon: 'tooth',
       treatments: [
         'Prevención y mantención',
         'Restauraciones dentales',
@@ -22,9 +22,9 @@ export class Home {
       ],
     },
     {
-      title: 'Ortodoncia',
+      title: 'Ortodoncia para niños y adultos',
       desc: 'Alternativas para alinear los dientes y acompañar el desarrollo de la mordida.',
-      icon: '⌁',
+      icon: 'braces',
       treatments: [
         'Ortodoncia para niños y adultos',
         'Ortodoncia interceptiva',
@@ -35,9 +35,9 @@ export class Home {
       ],
     },
     {
-      title: 'Periodoncia',
+      title: 'Periodoncia y cuidado de encías',
       desc: 'Prevención y tratamiento de las enfermedades de las encías.',
-      icon: '❋',
+      icon: 'gums',
       treatments: [
         'Tratamiento de gingivitis y periodontitis',
         'Cirugía periodontal',
@@ -45,9 +45,9 @@ export class Home {
       ],
     },
     {
-      title: 'Cirugía maxilofacial',
+      title: 'Cirugía maxilofacial y terceros molares',
       desc: 'Evaluación y procedimientos quirúrgicos de la región oral y maxilofacial.',
-      icon: '◌',
+      icon: 'health',
       treatments: [
         'Cirugía de terceros molares',
         'Quistes y tumores maxilares',
@@ -56,9 +56,9 @@ export class Home {
       ],
     },
     {
-      title: 'Estética y rehabilitación',
+      title: 'Estética dental y rehabilitación',
       desc: 'Tratamientos para realzar la sonrisa y recuperar su función.',
-      icon: '✧',
+      icon: 'smile',
       treatments: [
         'Diseño de sonrisa',
         'Blanqueamiento dental',
@@ -68,22 +68,10 @@ export class Home {
       ],
     },
     {
-      title: 'Endodoncia',
+      title: 'Endodoncia y tratamiento de conductos',
       desc: 'Atención especializada para el tratamiento de los conductos dentales.',
-      icon: '⌖',
+      icon: 'canal',
       treatments: ['Evaluación endodóntica', 'Tratamiento de conductos'],
-    },
-    {
-      title: 'Implantología',
-      desc: 'Alternativas para recuperar la función y estética de tu sonrisa.',
-      icon: '◉',
-      treatments: ['Evaluación de alternativas de rehabilitación con implantes'],
-    },
-    {
-      title: 'Sensibilidad dental',
-      desc: 'Opciones de tratamiento para aliviar las molestias por sensibilidad.',
-      icon: '☼',
-      treatments: ['Terapia desensibilizante con luz roja'],
     },
   ];
 
@@ -93,7 +81,7 @@ export class Home {
       role: 'Ortodoncista',
       image: '/team/claudia-zuniga-card.png',
       seoDescription:
-        'La Dra. Claudia Zúñiga es ortodoncista y atiende a niños y adultos con ortodoncia, ortodoncia interceptiva, brackets metálicos y estéticos y ortopedia dentomaxilar.',
+        'La Dra. Claudia Zúñiga R. es ortodoncista y atiende a niños y adultos con ortodoncia, ortodoncia interceptiva, brackets metálicos y estéticos y ortopedia dentomaxilar.',
       focus: [
         'Ortodoncia en niños y adultos',
         'Ortodoncia interceptiva',

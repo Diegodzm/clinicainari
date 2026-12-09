@@ -50,7 +50,27 @@
         <option value="Otro">Otro</option>
       </select>
 
-      <button class="inquiry-modal__submit" type="submit">
+      <app-turnstile-widget
+        #turnstileRef
+        [siteKey]="siteKey"
+        theme="light"
+        (verified)="onTurnstileVerified($event)"
+        (expired)="onTurnstileExpired()"
+        (errored)="onTurnstileError()"
+      />
+
+      @if (turnstileError()) {
+        <p class="inquiry-modal__error" role="alert">
+          Completa o reintenta la verificación antes de continuar.
+        </p>
+      }
+
+      <button
+        class="inquiry-modal__submit"
+        [class.inquiry-modal__submit--verified]="turnstileToken()"
+        type="submit"
+        [disabled]="!turnstileToken()"
+      >
         Continuar por WhatsApp <span aria-hidden="true">↗</span>
       </button>
     </form>
