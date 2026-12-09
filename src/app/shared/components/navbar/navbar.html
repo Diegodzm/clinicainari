@@ -1,0 +1,78 @@
+<header class="sticky top-0 z-50 border-b border-[#e8e2d7] bg-[#f9f5f1]/95 backdrop-blur">
+  <nav class="mx-auto flex max-w-[1200px] items-center justify-between px-[7vw] py-3 md:px-8">
+    <a
+      href="#inicio"
+      (click)="closeMenu()"
+      class="flex items-center gap-2.5 text-[#6b6a43] no-underline"
+      aria-label="Clínica Inari, inicio"
+    >
+      <img
+        class="h-10 w-10 rounded-full object-cover"
+        src="/inari-emblem.png"
+        alt=""
+        aria-hidden="true"
+      />
+      <span class="text-[0.6rem] font-semibold tracking-[0.22em]">
+        CLÍNICA <strong class="font-display text-lg font-medium tracking-[0.2em]">INARI</strong>
+      </span>
+    </a>
+
+    <ul class="hidden items-center gap-8 md:flex">
+      @for (link of navLinks; track link.path) {
+        <li>
+          <a
+            [href]="link.path"
+            class="text-[0.7rem] font-medium tracking-wide text-[#6d6b58] no-underline transition hover:text-[#336b63]"
+          >
+            {{ link.label }}
+          </a>
+        </li>
+      }
+    </ul>
+
+    <button
+      type="button"
+      (click)="openInquiryModal()"
+      class="hidden cursor-pointer border border-[#4b4a2f] bg-transparent px-4 py-2.5 font-sans text-[0.65rem] font-semibold tracking-wide text-[#4b4a2f] no-underline transition hover:bg-[#4b4a2f] hover:text-[#fffaf3] md:block"
+    >
+      Consultar o agendar
+    </button>
+
+    <button
+      type="button"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-label]="menuOpen() ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'"
+      class="border border-[#d9d2c4] px-3 py-2 text-xs font-medium text-[#4b4a2f] md:hidden"
+    >
+      {{ menuOpen() ? 'Cerrar' : 'Menú' }}
+    </button>
+  </nav>
+
+  @if (menuOpen()) {
+    <div class="border-t border-[#e8e2d7] bg-[#f9f5f1] px-[7vw] py-4 md:hidden">
+      <ul class="flex flex-col gap-4">
+        @for (link of navLinks; track link.path) {
+          <li>
+            <a
+              [href]="link.path"
+              (click)="closeMenu()"
+              class="block text-sm text-[#4b4a2f] no-underline"
+            >
+              {{ link.label }}
+            </a>
+          </li>
+        }
+        <li>
+          <button
+            type="button"
+            (click)="openInquiryModal()"
+            class="block border-0 bg-transparent p-0 text-left text-sm font-semibold text-[#336b63]"
+          >
+            Consultar o agendar
+          </button>
+        </li>
+      </ul>
+    </div>
+  }
+</header>

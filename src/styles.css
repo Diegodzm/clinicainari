@@ -1,1 +1,25 @@
 /* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+@import "./app/features/landing/pages/home/home.css";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Paleta Clínica Inari */
+  --color-inari-ivory: #F9F5F1;
+  --color-inari-cream: #EFE2D5;
+  --color-inari-olive: #4B4A2F;
+  --color-inari-teal: #336B63;
+  --color-inari-sage: #7E824B;
+  --color-inari-gold: #B68B44;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-inari-ivory);
+    color: var(--color-inari-olive);
+  }
+}

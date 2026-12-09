@@ -1,0 +1,164 @@
+<section class="border-b border-[#e8e2d7] bg-[#efe2d5]" aria-label="Mensaje de bienvenida">
+  <div
+    class="mx-auto flex max-w-[1200px] flex-col items-center gap-1 px-[7vw] py-4 text-center md:flex-row md:justify-center md:gap-3 md:px-8"
+  >
+    <span class="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#8a784d]">
+      Bienvenido a Clínica Inari
+    </span>
+    <span class="hidden h-3 w-px bg-[#b68b44]/50 md:block" aria-hidden="true"></span>
+    <p class="text-[0.8rem] text-[#5f5d47]">
+      Un espacio para cuidar tu sonrisa y tu bienestar desde la primera visita.
+    </p>
+  </div>
+</section>
+
+<section id="inicio" class="hero">
+  <div class="hero__copy">
+    <p class="eyebrow"><span></span> Odontología, estética & bienestar</p>
+    <h1>Una sonrisa sana,<br /><em>una vida en armonía.</em></h1>
+    <p class="hero__intro">
+      En Clínica Inari cuidamos de ti con una odontología cercana, consciente y pensada para
+      acompañarte en cada etapa.
+    </p>
+    <div class="hero__actions">
+      <button class="button button--primary" type="button" (click)="openInquiryModal()">
+        Consultar o agendar <span aria-hidden="true">↗</span>
+      </button>
+      <a class="text-link" href="#servicios"
+        >Descubre nuestros servicios <span aria-hidden="true">↓</span></a
+      >
+    </div>
+    <div class="hero__note">
+      <span class="hero__note-mark" aria-hidden="true">✳</span>
+      <p>Un espacio para sentirte bien,<br />desde la primera visita.</p>
+    </div>
+  </div>
+
+  <div class="hero__art" aria-label="Emblema de Clínica Inari">
+    <div class="hero__orbit hero__orbit--outer"></div>
+    <div class="hero__orbit hero__orbit--inner"></div>
+    <div class="hero__image-wrap">
+      <img
+        src="/inari-emblem.png"
+        alt="Emblema de Clínica Inari: naturaleza, equilibrio y bienestar"
+      />
+    </div>
+    <span class="hero__caption">CLÍNICA INARI</span>
+    <span class="hero__vertical">CUIDADO CON CALMA · INARI</span>
+  </div>
+  <span class="hero__sun" aria-hidden="true"></span>
+</section>
+
+<section id="servicios" class="services section-shell">
+  <div class="section-heading">
+    <p class="eyebrow"><span></span> Atención integral</p>
+    <h2>Cuidamos cada detalle<br /><em>de tu sonrisa.</em></h2>
+    <p>Tratamientos personalizados para que la salud y la confianza vayan siempre de la mano.</p>
+  </div>
+
+  <div class="service-grid">
+    @for (item of services; track item.title; let index = $index) {
+      <article class="service-card">
+        <div class="service-card__topline">
+          <span class="service-card__number">0{{ index + 1 }}</span>
+          <span class="service-card__icon" aria-hidden="true">{{ item.icon }}</span>
+        </div>
+        <h3>{{ item.title }}</h3>
+        <p class="service-card__description">{{ item.desc }}</p>
+        <ul class="service-card__treatments">
+          @for (treatment of item.treatments; track treatment) {
+            <li>{{ treatment }}</li>
+          }
+        </ul>
+        <button
+          type="button"
+          [attr.aria-label]="'Consultar por ' + item.title"
+          (click)="openInquiryModal()"
+        >
+          Conoce más <span aria-hidden="true">↗</span>
+        </button>
+      </article>
+    }
+  </div>
+</section>
+
+<section id="equipo" class="team-section section-shell">
+  <div class="section-heading">
+    <p class="eyebrow"><span></span> Nuestro equipo</p>
+    <h2>Personas que cuidan<br /><em>de tu sonrisa.</em></h2>
+    <p>Conoce a las profesionales de Clínica Inari y las áreas en las que pueden acompañarte.</p>
+  </div>
+
+  <div class="team-grid">
+    @for (member of team; track member.name) {
+      <article class="team-card">
+        <div class="team-card__portrait">
+          <img
+            [src]="member.image"
+            [alt]="'Tarjeta de presentación de ' + member.name + ', ' + member.role"
+            loading="lazy"
+          />
+        </div>
+        <div class="team-card__body">
+          <h3>{{ member.name }}</h3>
+          <p class="team-card__description">{{ member.seoDescription }}</p>
+          <ul>
+            @for (focus of member.focus; track focus) {
+              <li>{{ focus }}</li>
+            }
+          </ul>
+          @if (member.credentials) {
+            <p class="team-card__credentials">{{ member.credentials }}</p>
+          }
+          <button
+            type="button"
+            [attr.aria-label]="'Consultar por ' + member.name"
+            (click)="openInquiryModal()"
+          >
+            Consultar <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+<section id="nosotros" class="approach">
+  <div class="approach__seal">
+    <img src="/inari-emblem.png" alt="" aria-hidden="true" />
+    <span>INARI</span>
+  </div>
+  <div class="approach__copy">
+    <p class="eyebrow eyebrow--light"><span></span> Nuestra esencia</p>
+    <h2>Cada persona tiene una historia.<br /><em>Esta es la nuestra.</em></h2>
+    <p>
+      Inari nace de una forma cercana y consciente de entender la odontología: escuchamos tu
+      historia y unimos salud oral, estética y bienestar para acompañarte en cada etapa.
+    </p>
+    <a class="text-link text-link--light" href="#equipo"
+      >Conoce a nuestro equipo <span aria-hidden="true">↗</span></a
+    >
+  </div>
+  <span class="approach__leaf" aria-hidden="true">✳</span>
+</section>
+
+<section id="contacto" class="contact section-shell">
+  <p class="eyebrow"><span></span> Tu bienestar empieza aquí</p>
+  <h2>¿Listo para sentirte<br /><em>bien con tu sonrisa?</em></h2>
+  <p>
+    Será un gusto acompañarte. Para solicitar una evaluación o resolver tus dudas, comunícate con
+    nuestro equipo.
+  </p>
+  <a class="button button--primary" href="#servicios"
+    >Ver nuestros servicios <span aria-hidden="true">↗</span></a
+  >
+</section>
+
+<footer class="footer">
+  <a class="footer__brand" href="#inicio">
+    <img src="/inari-emblem.png" alt="" aria-hidden="true" />
+    <span>CLÍNICA <strong>INARI</strong></span>
+  </a>
+  <p>Odontología, estética & bienestar</p>
+  <a href="#inicio" class="footer__top">Volver arriba ↑</a>
+</footer>

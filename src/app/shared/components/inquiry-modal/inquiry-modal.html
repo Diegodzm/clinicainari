@@ -1,0 +1,60 @@
+<dialog
+  #dialog
+  class="inquiry-dialog"
+  aria-labelledby="inquiry-title"
+  (click)="closeOnBackdrop($event, dialog)"
+  (close)="resetForm(form)"
+>
+  <div class="inquiry-modal">
+    <button
+      type="button"
+      class="inquiry-modal__close"
+      aria-label="Cerrar formulario"
+      (click)="closeModal()"
+    >
+      <span aria-hidden="true">×</span>
+    </button>
+
+    <p class="inquiry-modal__eyebrow">CLÍNICA INARI</p>
+    <h2 id="inquiry-title">¿Cómo podemos ayudarte?</h2>
+    <p class="inquiry-modal__intro">
+      Déjanos tus datos y continuaremos la conversación por WhatsApp.
+    </p>
+
+    <form #form (submit)="submitInquiry($event, form, nameInput.value, requestType.value)">
+      <label for="inquiry-name">Nombre</label>
+      <input
+        #nameInput
+        id="inquiry-name"
+        name="name"
+        type="text"
+        autocomplete="name"
+        placeholder="Tu nombre"
+        pattern=".*\S.*"
+        title="Ingresa tu nombre para continuar."
+        (input)="nameInput.setCustomValidity('')"
+        required
+      />
+
+      <label for="inquiry-type">Tipo de solicitud</label>
+      <select
+        #requestType
+        id="inquiry-type"
+        name="requestType"
+        required
+        (change)="clearTypeError(requestType)"
+      >
+        <option value="" selected disabled>Selecciona una opción</option>
+        <option value="Agendamiento">Agendamiento</option>
+        <option value="Consulta">Consulta</option>
+        <option value="Otro">Otro</option>
+      </select>
+
+      <button class="inquiry-modal__submit" type="submit">
+        Continuar por WhatsApp <span aria-hidden="true">↗</span>
+      </button>
+    </form>
+
+    <p class="inquiry-modal__note">Se abrirá WhatsApp con un mensaje listo para enviar.</p>
+  </div>
+</dialog>
