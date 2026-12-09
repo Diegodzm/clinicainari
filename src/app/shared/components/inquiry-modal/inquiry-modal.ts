@@ -1,4 +1,3 @@
-
 import {
   AfterViewInit,
   Component,
@@ -12,7 +11,21 @@ import { environment } from '../../../../environments/environment';
 import { TurnstileWidget } from '../turnstile-widget/turnstile-widget';
 import { InquiryModalService } from './inquiry-modal.service';
 
-const requestTypes = ['Agendamiento', 'Consulta', 'Otro'];
+const requestTypes = ['Consulta', 'Agendamiento'] as const;
+type RequestType = (typeof requestTypes)[number];
+
+const procedures = [
+  'Diseño de sonrisa',
+  'Ortodoncia',
+  'Limpieza',
+  'Blanqueamiento',
+  'Cirugía y extracciones',
+  'Evaluación general',
+];
+
+function isRequestType(value: string): value is RequestType {
+  return requestTypes.some((requestType) => requestType === value);
+}
 
 @Component({
   selector: 'app-inquiry-modal',
@@ -27,6 +40,7 @@ export class InquiryModal implements AfterViewInit, OnDestroy {
   protected readonly siteKey = environment.turnstileSiteKey;
   protected readonly turnstileToken = signal<string | null>(null);
   protected readonly turnstileError = signal(false);
+  protected readonly selectedRequestType = signal<RequestType | ''>('');
 
   constructor(private readonly inquiryModal: InquiryModalService) {}
 
@@ -74,13 +88,29 @@ export class InquiryModal implements AfterViewInit, OnDestroy {
       return;
     }
 
-    if (!requestTypes.includes(requestType)) {
-      const typeField = form.elements.namedItem('requestType');
-      if (typeField instanceof HTMLSelectElement) {
-        typeField.setCustomValidity('Selecciona un tipo de solicitud válido.');
-        typeField.reportValidity();
+    if (!isRequestType(requestType)) {
+      const requestTypeField = form.elements.namedItem('requestType');
+      if (requestTypeField instanceof HTMLSelectElement) {
+        requestTypeField.setCustomValidity('Selecciona una opción válida.');
+        requestTypeField.reportValidity();
       }
       return;
+    }
+
+    let procedure = '';
+    if (requestType === 'Agendamiento') {
+      const procedureField = form.elements.namedItem('procedure');
+      if (
+        !(procedureField instanceof HTMLSelectElement) ||
+        !procedures.includes(procedureField.value)
+      ) {
+        if (procedureField instanceof HTMLSelectElement) {
+          procedureField.setCustomValidity('Selecciona un procedimiento válido.');
+          procedureField.reportValidity();
+        }
+        return;
+      }
+      procedure = procedureField.value;
     }
 
     if (!this.turnstileToken()) {
@@ -88,12 +118,26 @@ export class InquiryModal implements AfterViewInit, OnDestroy {
       return;
     }
 
-    const whatsappUrl = buildWhatsAppUrl(trimmedName, requestType);
+    const whatsappUrl = buildWhatsAppUrl(trimmedName, requestType, procedure);
     this.resetForm(form);
     window.location.assign(whatsappUrl);
   }
 
-  protected clearTypeError(select: HTMLSelectElement): void {
+  protected onRequestTypeChange(requestType: string, form: HTMLFormElement): void {
+    this.selectedRequestType.set(isRequestType(requestType) ? requestType : '');
+
+    const requestTypeField = form.elements.namedItem('requestType');
+    const procedureField = form.elements.namedItem('procedure');
+    if (requestTypeField instanceof HTMLSelectElement) {
+      requestTypeField.setCustomValidity('');
+    }
+    if (procedureField instanceof HTMLSelectElement) {
+      procedureField.value = '';
+      procedureField.setCustomValidity('');
+    }
+  }
+
+  protected clearProcedureError(select: HTMLSelectElement): void {
     select.setCustomValidity('');
   }
 
@@ -111,20 +155,28 @@ export class InquiryModal implements AfterViewInit, OnDestroy {
     form.reset();
     this.turnstileToken.set(null);
     this.turnstileError.set(false);
+    this.selectedRequestType.set('');
     this.turnstileWidget()?.reset();
 
     const nameField = form.elements.namedItem('name');
-    const typeField = form.elements.namedItem('requestType');
+    const requestTypeField = form.elements.namedItem('requestType');
+    const procedureField = form.elements.namedItem('procedure');
     if (nameField instanceof HTMLInputElement) {
       nameField.setCustomValidity('');
     }
-    if (typeField instanceof HTMLSelectElement) {
-      typeField.setCustomValidity('');
+    if (requestTypeField instanceof HTMLSelectElement) {
+      requestTypeField.setCustomValidity('');
+    }
+    if (procedureField instanceof HTMLSelectElement) {
+      procedureField.setCustomValidity('');
     }
   }
 }
 
-export function buildWhatsAppUrl(name: string, requestType: string): string {
-  const message = `Hola, mi nombre es ${name}. Vi su página web y me interesa realizar esta solicitud: ${requestType}.`;
+export function buildWhatsAppUrl(name: string, requestType: RequestType, procedure = ''): string {
+  const message =
+    requestType === 'Agendamiento'
+      ? `Hola, mi nombre es ${name}. Vi su página web y quisiera agendar una hora para ${procedure}.`
+      : `Hola, mi nombre es ${name}. Vi su página web y quisiera hacer una consulta.`;
   return `https://wa.me/${environment.whatsappPhone}?text=${encodeURIComponent(message)}`;
 }

@@ -18,7 +18,7 @@
     <p class="inquiry-modal__eyebrow">CLÍNICA INARI</p>
     <h2 id="inquiry-title">¿Cómo podemos ayudarte?</h2>
     <p class="inquiry-modal__intro">
-      Déjanos tus datos y continuaremos la conversación por WhatsApp.
+      Déjanos tus datos y elige si quieres hacer una consulta o agendar una hora.
     </p>
 
     <form #form (submit)="submitInquiry($event, form, nameInput.value, requestType.value)">
@@ -36,19 +36,37 @@
         required
       />
 
-      <label for="inquiry-type">Tipo de solicitud</label>
+      <label for="inquiry-type">Tipo de atención</label>
       <select
         #requestType
         id="inquiry-type"
         name="requestType"
         required
-        (change)="clearTypeError(requestType)"
+        (change)="onRequestTypeChange(requestType.value, form)"
       >
         <option value="" selected disabled>Selecciona una opción</option>
-        <option value="Agendamiento">Agendamiento</option>
         <option value="Consulta">Consulta</option>
-        <option value="Otro">Otro</option>
+        <option value="Agendamiento">Agendamiento</option>
       </select>
+
+      @if (selectedRequestType() === 'Agendamiento') {
+        <label for="inquiry-procedure">Procedimientos</label>
+        <select
+          #procedure
+          id="inquiry-procedure"
+          name="procedure"
+          required
+          (change)="clearProcedureError(procedure)"
+        >
+          <option value="" selected disabled>Selecciona un procedimiento</option>
+          <option value="Diseño de sonrisa">Diseño de sonrisa</option>
+          <option value="Ortodoncia">Ortodoncia</option>
+          <option value="Limpieza">Limpieza</option>
+          <option value="Blanqueamiento">Blanqueamiento</option>
+          <option value="Cirugía y extracciones">Cirugía y extracciones</option>
+          <option value="Evaluación general">Evaluación general</option>
+        </select>
+      }
 
       <app-turnstile-widget
         #turnstileRef
