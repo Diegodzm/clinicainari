@@ -1,7 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { InquiryModalService } from '../inquiry-modal/inquiry-modal.service';
 
 @Component({
+  imports: [RouterLink, RouterLinkActive],
   selector: 'app-navbar',
   styleUrl: './navbar.css',
   templateUrl: './navbar.html',
@@ -11,10 +13,10 @@ export class Navbar {
   protected readonly menuOpen = signal(false);
 
   protected readonly navLinks = [
-    { label: 'Servicios', path: '#servicios' },
-    { label: 'Equipo', path: '#equipo' },
-    { label: 'Nosotros', path: '#nosotros' },
-    { label: 'Contacto', path: '#contacto' },
+    { label: 'Servicios', path: '/servicios' },
+    { label: 'Equipo', path: '/equipo' },
+    { label: 'Nosotros', path: '/nosotros' },
+    { label: 'Contacto', path: '/contacto' },
   ];
 
   protected toggleMenu(): void {

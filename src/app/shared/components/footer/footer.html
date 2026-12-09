@@ -1,0 +1,34 @@
+<footer class="footer">
+  <div class="footer__identity">
+    <a class="footer__brand" routerLink="/">
+      <img src="/inari-emblem.png" alt="" aria-hidden="true" />
+      <span>CLÍNICA <strong>INARI</strong></span>
+    </a>
+    <p>Odontología, estética &amp; bienestar</p>
+  </div>
+
+  <address class="footer__address">
+    <span>Nataniel Cox 31, Of. 58</span>
+    <span>Santiago Centro, Región Metropolitana, Chile</span>
+  </address>
+
+  <nav class="footer__actions" aria-label="Contacto y enlaces">
+    <a
+      class="footer__social"
+      href="https://www.instagram.com/clinicainarisantiago/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Instagram de Clínica Inari, se abre en una pestaña nueva"
+    >
+      Instagram <span aria-hidden="true">↗</span>
+    </a>
+    <button
+      class="button button--primary footer__consult"
+      type="button"
+      (click)="openInquiryModal()"
+    >
+      Consultar o agendar <span aria-hidden="true">↗</span>
+    </button>
+    <a routerLink="/" class="footer__top">Volver al inicio ↑</a>
+  </nav>
+</footer>

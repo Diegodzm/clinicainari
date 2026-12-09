@@ -1,7 +1,7 @@
 <header class="sticky top-0 z-50 border-b border-[#e8e2d7] bg-[#f9f5f1]/95 backdrop-blur">
   <nav class="mx-auto flex max-w-[1200px] items-center justify-between px-[7vw] py-3 md:px-8">
     <a
-      href="#inicio"
+      routerLink="/"
       (click)="closeMenu()"
       class="flex items-center gap-2.5 text-[#6b6a43] no-underline"
       aria-label="Clínica Inari, inicio"
@@ -21,8 +21,12 @@
       @for (link of navLinks; track link.path) {
         <li>
           <a
-            [href]="link.path"
+            [routerLink]="link.path"
+            routerLinkActive="text-[#336b63]"
+            ariaCurrentWhenActive="page"
             class="text-[0.7rem] font-medium tracking-wide text-[#6d6b58] no-underline transition hover:text-[#336b63]"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="closeMenu()"
           >
             {{ link.label }}
           </a>
@@ -69,7 +73,9 @@
         @for (link of navLinks; track link.path) {
           <li>
             <a
-              [href]="link.path"
+              [routerLink]="link.path"
+              routerLinkActive="font-semibold text-[#336b63]"
+              ariaCurrentWhenActive="page"
               (click)="closeMenu()"
               class="block text-sm text-[#4b4a2f] no-underline"
             >

@@ -1,4 +1,8 @@
-app-home {
+app-home,
+app-services,
+app-team,
+app-about,
+app-contact {
   display: block;
   overflow: hidden;
   background: #f9f5f1;
@@ -46,8 +50,11 @@ app-home {
 }
 
 .hero h1,
+.section-heading h1,
 .section-heading h2,
+.approach h1,
 .approach h2,
+.contact h1,
 .contact h2 {
   margin: 0;
   font-family: var(--font-display);
@@ -61,8 +68,11 @@ app-home {
 }
 
 .hero h1 em,
+.section-heading h1 em,
 .section-heading h2 em,
+.approach h1 em,
 .approach h2 em,
+.contact h1 em,
 .contact h2 em {
   color: #8a8953;
   font-weight: 400;
@@ -234,8 +244,11 @@ app-home {
   margin-bottom: 1.2rem;
 }
 
+.section-heading h1,
 .section-heading h2,
+.approach h1,
 .approach h2,
+.contact h1,
 .contact h2 {
   font-size: clamp(3rem, 5vw, 4.8rem);
 }
@@ -303,6 +316,7 @@ app-home {
   stroke-linejoin: round;
 }
 
+.service-card h2,
 .service-card h3 {
   margin: 1.3rem 0 0.55rem;
   color: #4b4a2f;
@@ -416,6 +430,7 @@ app-home {
   padding: 1.35rem 1.35rem 1.5rem;
 }
 
+.team-card h2,
 .team-card h3 {
   margin: 0;
   color: #4b4a2f;
@@ -505,6 +520,7 @@ app-home {
   padding: 1.35rem 1.35rem 1.5rem;
 }
 
+.team-card h2,
 .team-card h3 {
   margin: 0;
   color: #4b4a2f;
@@ -623,6 +639,7 @@ app-home {
   color: #d3bb8c;
 }
 
+.approach h1 em,
 .approach h2 em {
   color: #d6bd8b;
 }
@@ -861,8 +878,11 @@ app-home {
     padding: 4.5rem 7vw;
   }
 
+  .section-heading h1,
   .section-heading h2,
+  .approach h1,
   .approach h2,
+  .contact h1,
   .contact h2 {
     font-size: clamp(3rem, 13vw, 4rem);
   }
