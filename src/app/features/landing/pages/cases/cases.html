@@ -1,4 +1,4 @@
-<section class="section-shell bg-[#fffdf9]">
+<section class="cases-page section-shell">
   <div class="section-heading">
     <p class="eyebrow"><span></span> Casos clínicos</p>
     <h1>Sonrisas reales,<br /><em>cuidado cercano.</em></h1>
@@ -25,42 +25,32 @@
     </div>
   } @else if (cases.value(); as caseStudies) {
     @if (caseStudies.length > 0) {
-      <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+      <div class="cases-page__grid">
         @for (caseStudy of caseStudies; track caseStudy._id) {
-          <article class="overflow-hidden border border-[#e8e2d7] bg-[#f9f5f1]">
-            <div class="grid grid-cols-2 gap-px bg-[#e8e2d7]">
-              <figure class="relative m-0 bg-[#efe2d5]">
+          <article class="case-card">
+            <div class="case-card__gallery">
+              <figure class="case-card__image">
                 <img
-                  class="aspect-[4/3] w-full object-cover"
+                  class="case-card__photo"
                   [src]="casesService.getImageUrl(caseStudy.beforeImage)"
                   [alt]="caseStudy.beforeImage.alt || caseStudy.title + ', antes del tratamiento'"
                   loading="lazy"
                 />
-                <figcaption
-                  class="absolute bottom-3 left-3 bg-[#f9f5f1]/90 px-3 py-1 text-[0.65rem] font-semibold tracking-wide text-[#4b4a2f]"
-                >
-                  Antes
-                </figcaption>
+                <figcaption class="case-card__label">Antes</figcaption>
               </figure>
-              <figure class="relative m-0 bg-[#efe2d5]">
+              <figure class="case-card__image">
                 <img
-                  class="aspect-[4/3] w-full object-cover"
+                  class="case-card__photo"
                   [src]="casesService.getImageUrl(caseStudy.afterImage)"
                   [alt]="caseStudy.afterImage.alt || caseStudy.title + ', después del tratamiento'"
                   loading="lazy"
                 />
-                <figcaption
-                  class="absolute bottom-3 left-3 bg-[#f9f5f1]/90 px-3 py-1 text-[0.65rem] font-semibold tracking-wide text-[#4b4a2f]"
-                >
-                  Después
-                </figcaption>
+                <figcaption class="case-card__label">Después</figcaption>
               </figure>
             </div>
-            <div class="p-6 md:p-8">
-              <h2 class="font-display text-3xl font-medium text-[#4b4a2f]">
-                {{ caseStudy.title }}
-              </h2>
-              <p class="mt-3 text-sm leading-relaxed text-[#777460]">{{ caseStudy.comment }}</p>
+            <div class="case-card__body">
+              <h2 class="case-card__title">{{ caseStudy.title }}</h2>
+              <p class="case-card__comment">{{ caseStudy.comment }}</p>
             </div>
           </article>
         }

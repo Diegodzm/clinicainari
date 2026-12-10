@@ -37,7 +37,14 @@ describe('App', () => {
     const paths = Array.from(links, (link) => link.getAttribute('href'));
 
     expect(paths).toEqual(
-      expect.arrayContaining(['/servicios', '/casos', '/equipo', '/nosotros', '/contacto']),
+      expect.arrayContaining([
+        '/servicios',
+        '/casos',
+        '/opiniones',
+        '/equipo',
+        '/nosotros',
+        '/contacto',
+      ]),
     );
   });
 });

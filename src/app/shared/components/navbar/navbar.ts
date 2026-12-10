@@ -14,6 +14,7 @@ export class Navbar {
   protected readonly navLinks = [
     { label: 'Servicios', path: '/servicios' },
     { label: 'Casos', path: '/casos' },
+    { label: 'Opiniones', path: '/opiniones' },
     { label: 'Equipo', path: '/equipo' },
     { label: 'Nosotros', path: '/nosotros' },
     { label: 'Contacto', path: '/contacto' },

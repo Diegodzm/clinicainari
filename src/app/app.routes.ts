@@ -18,6 +18,12 @@ export const routes: Routes = [
     title: 'Casos clínicos | Clínica Inari',
   },
   {
+    path: 'opiniones',
+    loadComponent: () =>
+      import('./features/landing/pages/opiniones/opiniones').then((m) => m.Opiniones),
+    title: 'Opiniones de pacientes | Clínica Inari',
+  },
+  {
     path: 'equipo',
     loadComponent: () => import('./features/landing/pages/team/team').then((m) => m.Team),
     title: 'Nuestro equipo | Clínica Inari',
