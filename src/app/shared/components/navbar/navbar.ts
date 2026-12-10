@@ -5,7 +5,6 @@ import { InquiryModalService } from '../inquiry-modal/inquiry-modal.service';
 @Component({
   imports: [RouterLink, RouterLinkActive],
   selector: 'app-navbar',
-  styleUrl: './navbar.css',
   templateUrl: './navbar.html',
 })
 export class Navbar {
@@ -14,6 +13,7 @@ export class Navbar {
 
   protected readonly navLinks = [
     { label: 'Servicios', path: '/servicios' },
+    { label: 'Casos', path: '/casos' },
     { label: 'Equipo', path: '/equipo' },
     { label: 'Nosotros', path: '/nosotros' },
     { label: 'Contacto', path: '/contacto' },

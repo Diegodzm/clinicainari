@@ -13,10 +13,19 @@ export const routes: Routes = [
     title: 'Servicios odontológicos | Clínica Inari',
   },
   {
+    path: 'casos',
+    loadComponent: () => import('./features/landing/pages/cases/cases').then((m) => m.Cases),
+    title: 'Casos clínicos | Clínica Inari',
+  },
+  {
     path: 'equipo',
     loadComponent: () => import('./features/landing/pages/team/team').then((m) => m.Team),
     title: 'Nuestro equipo | Clínica Inari',
   },
+  {
+  path: 'admin',
+  loadComponent: () => import('./features/admin/admin').then((m) => m.Admin),
+},
   {
     path: 'nosotros',
     loadComponent: () => import('./features/landing/pages/about/about').then((m) => m.About),

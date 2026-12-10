@@ -1,6 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { InquiryModalService } from '../inquiry-modal/inquiry-modal.service';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   imports: [RouterLink],
@@ -8,9 +8,5 @@ import { InquiryModalService } from '../inquiry-modal/inquiry-modal.service';
   templateUrl: './footer.html',
 })
 export class Footer {
-  private readonly inquiryModal = inject(InquiryModalService);
-
-  protected openInquiryModal(): void {
-    this.inquiryModal.open();
-  }
+  protected readonly phoneNumber = environment.whatsappPhone;
 }

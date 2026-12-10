@@ -10,6 +10,14 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Prerender,
   },
   {
+    path: 'casos',
+    renderMode: RenderMode.Prerender,
+  },
+  {
+  path: 'admin',
+  renderMode: RenderMode.Client,
+},
+  {
     path: 'equipo',
     renderMode: RenderMode.Prerender,
   },
