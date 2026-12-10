@@ -15,8 +15,10 @@ import {
   template: `
     <section class="mx-auto max-w-6xl px-4 py-12">
       <div class="mb-8 text-center">
-        <h2 class="text-2xl md:text-3xl font-semibold">Opiniones de pacientes</h2>
-        <p class="mt-2 text-sm opacity-80">
+        <h2 class="font-display text-3xl font-normal tracking-tight text-[#4b4a2f]">
+          Opiniones de pacientes
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-[#777460]">
           Tu opinión nos ayuda a seguir mejorando
         </p>
       </div>
