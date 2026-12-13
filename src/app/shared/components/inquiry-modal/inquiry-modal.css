@@ -56,6 +56,15 @@
   line-height: 1.05;
 }
 
+@media (max-width: 640px) {
+  .inquiry-modal h2 {
+    font-size: clamp(1.75rem, 6.625vw, 2.65rem);
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+}
+
 .inquiry-modal__intro,
 .inquiry-modal__note {
   color: #777460;

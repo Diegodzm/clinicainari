@@ -15,7 +15,9 @@ import {
   template: `
     <section class="mx-auto max-w-6xl px-4 py-12">
       <div class="mb-8 text-center">
-        <h2 class="font-display text-3xl font-normal tracking-tight text-[#4b4a2f]">
+        <h2
+          class="font-display text-balance text-2xl font-normal leading-snug tracking-tight text-[#4b4a2f] sm:text-3xl"
+        >
           Opiniones de pacientes
         </h2>
         <p class="mt-2 text-sm leading-relaxed text-[#777460]">

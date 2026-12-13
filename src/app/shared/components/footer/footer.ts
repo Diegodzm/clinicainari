@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { environment } from '../../../../environments/environment';
+import { ClinicStructuredDataService } from '../../../services/clinic-structured-data.service';
 
 @Component({
   imports: [RouterLink],
@@ -8,5 +8,5 @@ import { environment } from '../../../../environments/environment';
   templateUrl: './footer.html',
 })
 export class Footer {
-  protected readonly phoneNumber = environment.whatsappPhone;
+  protected readonly phoneNumber = inject(ClinicStructuredDataService).phoneNumber;
 }
